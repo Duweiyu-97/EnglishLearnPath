@@ -16,6 +16,7 @@ import (
 )
 
 // Eight seconds from whisper.cpp samples/jfk.wav (public JFK speech).
+//
 //go:embed benchmark.wav
 var benchmarkAudio []byte
 
