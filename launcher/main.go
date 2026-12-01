@@ -169,6 +169,9 @@ func registerAPI(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/ai/chat", handleAIChat)
 	mux.HandleFunc("GET /api/transcription/status", handleTranscriptionStatus)
 	mux.HandleFunc("POST /api/transcription", handleTranscription)
+	mux.HandleFunc("GET /api/transcription/performance", handlePerformanceStatus)
+	mux.HandleFunc("PUT /api/transcription/performance", handlePerformanceSave)
+	mux.HandleFunc("POST /api/transcription/benchmark", handlePerformanceBenchmark)
 }
 
 func handleDataStatus(w http.ResponseWriter, _ *http.Request) {

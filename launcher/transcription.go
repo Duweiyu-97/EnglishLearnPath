@@ -108,13 +108,7 @@ func transcribeWAV(ctx context.Context, engine, model string, data []byte) (stri
 	if err := os.WriteFile(input, data, 0600); err != nil {
 		return "", err
 	}
-	threads := runtime.NumCPU() / 2
-	if threads < 1 {
-		threads = 1
-	}
-	if threads > 4 {
-		threads = 4
-	}
+	threads := transcriptionThreads(ctx)
 	command := exec.CommandContext(ctx, engine, "-m", model, "-f", input, "-l", "en", "-t", fmt.Sprint(threads), "-otxt", "-of", output, "-nt", "-np")
 	hideTranscriptionWindow(command)
 	command.Stdout, command.Stderr = io.Discard, io.Discard
@@ -149,13 +143,7 @@ func transcribePipedWAV(ctx context.Context, engine, model string, data []byte) 
 	if err != nil {
 		return "", err
 	}
-	threads := runtime.NumCPU() / 2
-	if threads < 1 {
-		threads = 1
-	}
-	if threads > 4 {
-		threads = 4
-	}
+	threads := transcriptionThreads(ctx)
 	// A non-dash output basename keeps CLI segment callbacks enabled for stdin.
 	// No output format flag is set, so this does not create a transcript file.
 	command := exec.CommandContext(ctx, engine, "-m", filepath.Base(model), "-f", "-", "-of", "transcript", "-l", "en", "-t", fmt.Sprint(threads), "-nt", "-np")
@@ -210,10 +198,11 @@ func handleTranscription(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 8*time.Minute)
 	defer cancel()
-	text, err := transcribeWAV(ctx, engine, model, data)
+	threads := selectedTranscriptionThreads()
+	text, actualThreads, retried, err := transcribeWithFallback(ctx, engine, model, data, threads)
 	if err != nil {
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"text": text, "engine": "whisper.cpp", "model": "small.en", "local": true})
+	writeJSON(w, http.StatusOK, map[string]any{"text": text, "engine": "whisper.cpp", "model": "small.en", "local": true, "threads": actualThreads, "retried": retried})
 }

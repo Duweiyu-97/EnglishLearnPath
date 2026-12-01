@@ -15,7 +15,7 @@ When the user corrects an implementation or workflow, fix the current issue and 
 [UI] Pausing a writing practice timer must make the answer read-only until timing resumes, with a visible pause notice and the draft preserved.
 [UI] A single recording workflow must produce synchronized audio and transcript with one capture control and one durable save operation; history must restore both outputs.
 [UI] Changing a task type must update its dependent default settings; loading a saved record must preserve that record's explicit settings.
-[WORKFLOW] Verify the user's running copy and visible page after fixing a local app; changes only present in a development or candidate package do not fix an older running copy. Preserve unsaved work before refreshing.
+[WORKFLOW] Verify the user's running copy and visible page after fixing a local app; changes only present in a development or candidate package do not fix an older running copy. Preserve unsaved work before refreshing. Version changed static assets so a normal page refresh cannot combine new markup with cached old scripts or styles.
 [CODE] Keep browser speech transcripts verbatim; handle ASR punctuation, capitalization, and uncertain sentence boundaries in AI review instructions rather than automatic local formatting.
 [WORKFLOW] Build into a fresh staging directory and never recursively clean the distribution root; users may run extracted packages and store data there.
 [UI] Use visible single-selection buttons instead of dropdowns for short notebook category lists, matching the adjacent filter controls and preserving an accessible selected state.
@@ -44,7 +44,7 @@ When the user corrects an implementation or workflow, fix the current issue and 
 [ARCH] Personal language-bank generation is user-triggered, rebuilds from existing and newer saved practice text without audio or images, validates structured JSON, and persists the result locally.
 [UI] Focus mode must hide controls that enter focus mode and group its exit action with the writing timer controls using the same button system, without overlapping or duplicating actions.
 [UI] Potentially long generated libraries use separate content tabs and a master-detail card layout that expands only the selected item.
-[UI] Input and generated-result panels with strongly unequal content heights should stack at full width instead of leaving an empty column beside a long report.
+[UI] Input, settings, and generated-result panels with strongly unequal content heights must use stacked, readable-width sections instead of leaving empty columns; keep secondary explanations collapsed and verify the complete page composition, not an isolated card.
 [UI] Writing uses distinct setup, timed-session, and report states; reviewed writing or speaking history opens the report directly with no separate open-report button, while rewriting creates a new attempt from the report action.
 [UI] Sidebar collapse controls use only a small arrow at the top-right, with no border, fill, shadow, or rounded container, and reserve enough top spacing that the arrow never overlaps the collapsed brand icon.
 [ARCH] Personal language-bank refreshes are append-only: process complete new or changed records in bounded batches, merge summaries hierarchically, and preserve every previously saved card and expression.
@@ -82,3 +82,7 @@ When the user corrects an implementation or workflow, fix the current issue and 
 [ARCH] Long study plans must analyze cycle duration and available intensity, subdivide macro stages into dated sub-stages, and cover every real calendar day; weekly templates alone must not represent long-term progression.
 [WORKFLOW] Use an isolated clean checkout of the approved upstream as the public repair baseline and preserve its v0.7.4 routes, interface, scoring logic and functionality. Fix defects only unless the user explicitly authorizes a scope change. Audit each commit and release against that baseline; never import local customized modules, resource integrations, curricula, user data or private configuration.
 [WORKFLOW] Follow this project acceptance order: preserve the existing public functionality, reproduce and repair the reported defect, run Windows and macOS self-tests, then maintain the matching regression cases and test specification on GitHub. Keep scope and verification evidence explicit.
+
+[ARCH] Define transcription performance levels by measured speed on the current device, retaining only faster configurations as resource use rises; thread count alone must not imply a speed improvement.
+
+[UI] When fixing an existing page, reuse its shared typography, buttons, fields, cards, colors and spacing; limit changes to the reported layout or interaction problem instead of introducing a separate page design system.

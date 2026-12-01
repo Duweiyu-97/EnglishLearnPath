@@ -50,6 +50,7 @@
       let result;
       try { result=await response.json(); } catch { throw new Error(`[WHISPER_RESPONSE_${response.status}] 本地服务返回异常，请重新启动学习中心后重试`); }
       if(!response.ok || !result.text) throw new Error(result.error || '本地转写失败');
+      window.localWhisper.lastRun = {threads:result.threads, retried:result.retried};
       return result.text;
     }
   };

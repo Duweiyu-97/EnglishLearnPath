@@ -31,3 +31,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Public upstream speech fixture embedded for local device calibration
+!/launcher/benchmark.wav

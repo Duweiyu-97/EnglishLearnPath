@@ -78,6 +78,8 @@ jobs:
         run: |
           node --check app/app.js
           if ($LASTEXITCODE -ne 0) { throw 'App syntax check failed' }
+          node --check app/transcription-settings.js
+          if ($LASTEXITCODE -ne 0) { throw 'Transcription settings syntax check failed' }
           node --check app/whisper.js
           if ($LASTEXITCODE -ne 0) { throw 'Whisper syntax check failed' }
           node tests/static-smoke.mjs
@@ -176,6 +178,7 @@ jobs:
       - name: Check macOS launcher
         shell: bash
         run: |
+          node --check app/transcription-settings.js
           node tests/static-smoke.mjs
           node tests/speaking-writing-regression.mjs
           node tests/plan-date-alignment.mjs

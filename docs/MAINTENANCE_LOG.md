@@ -164,3 +164,10 @@ DeepSeek 连接测试修正：原 16 token 预算可能被默认思考模式耗�
 按用户确认撤回尚未部署的离线标点整理方案。页面和录音保存保留浏览器原始转写，仅在 AI 口语批改提示中明确 ASR 来源：不因标点、大小写或识别分段扣分；先保守理解句界，对歧义标记待核对，再给优化表达与有依据的错误修正。没有新增自动格式化按钮或规则断句。
 
 构建安全修正：发现使用者会在 dist 中解压并运行测试包，旧构建脚本递归清理 dist 时删除了部分程序文件后被运行中的启动器阻止。程序静态文件和目录绑定配置已恢复，主数据及备份文件仍在。构建改为独立随机 staging 子目录，同名 ZIP 使用时间戳另存，不再清理整个 dist，也不覆盖已有包。
+
+
+## Local preview: device-calibrated transcription performance
+
+Added a local Whisper speed setting without changing the model, decoding quality settings, learning records, AI integration, or existing writing/speaking routes. The compatible default remains capped at four CPU threads. An explicit on-device benchmark uses embedded public speech, warms the filesystem, averages two passes, filters out configurations without a measurable speed improvement, and saves the fastest retained level. Users can choose a lower measured level or restore the compatible default. Benchmark cancellation preserves the previous configuration; benchmark/transcription execution is serialized. A generic engine exit is retried once with fewer threads, while cancellation and CPU/runtime incompatibility errors are not retried.
+
+Validation: existing logic and browser suites; new settings browser cases; Go tests and vet; real bundled Windows transcription in ordinary and Unicode paths; macOS arm64 and amd64 test-binary cross-compilation. Native macOS runtime verification remains required before publication. No remote update or release is part of this local preview.

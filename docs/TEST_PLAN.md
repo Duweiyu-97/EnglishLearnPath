@@ -30,3 +30,23 @@
 GitHub网页可直接编辑本清单；提交后由 Actions 执行固定回归。运行结果保存在 Actions，人工验收在 Issue 中引用用例与运行链接。
 
 开发者可选执行：Node 22、Go 1.22+；npm ci，npx playwright install chromium，然后设置 ELP_BROWSER_CHANNEL=bundled 并运行 npm test。普通使用者无需在本机维护测试环境。
+
+
+## Local transcription performance calibration
+
+- Run `node tests/transcription-performance.cjs` with the installed Playwright runtime, and `go test ./...` in `launcher`.
+- Without calibration, retain the existing compatible default: half the logical CPUs, capped at four threads (minimum one).
+- Run local calibration using the embedded public 8-second speech fixture: warm up once, run each candidate twice, retain only increasing-thread settings with at least a 3% measured time reduction. Automatically enable and persist the fastest retained setting. One-core devices may offer only one setting.
+- Verify slider changes persist across page reload and launcher restart; restore defaults without erasing benchmark results. A failed disk save must restore the control to the saved setting.
+- Cancel a calibration during execution: child engine stops, the old config remains, and another transcription can start. Concurrent benchmark/transcription requests return 409. Foreign-origin mutation requests return 403. Invalid/unmeasured thread selections return 400.
+- Simulate a high-thread engine exit: retry once using fewer threads and display the actual thread count plus retry notice. Never retry explicit cancellation or unsupported-instruction/runtime failures. Audio remains saved by the existing practice workflow.
+- Run actual bundled Whisper transcription on the public fixture in ordinary and Unicode paths on Windows and native macOS. Verify real hardware speed separately from synthetic UI tests; synthetic timing data is not evidence of acceleration.
+- Inspect settings at desktop and narrow widths; preserve all writing/speaking, storage, optional AI and review functions.
+- Never use private recordings in repository fixtures or upload personal data. Native macOS execution requires a Mac and is not replaced by cross-compilation.
+
+
+## Settings layout acceptance
+
+Render all four settings sections together at 360, 768, 1440, and 2560 pixels and inside a 620-pixel panel on a wide viewport. Sections stack without horizontal overflow. Compare computed heading typography, input/button typography, padding and radii, and panel padding/background/radius/shadow against the existing shared components; settings must not define a separate visual system. Keep calibration, cancel, save/reload, rollback and default restoration tests. Version changed static assets, reload the existing user tab, and verify the actual loaded layout and shared typography.
+
+Language normalization UI fixtures include two valid object-shaped entries so a five-of-six daily rotation always displays at least one. Assert normalization without assuming a specific calendar day or changing application rotation.

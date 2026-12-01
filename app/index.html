@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#16352f">
   <meta name="description" content="English Learning Path：本地优先、可自行导入材料的英语学习中心。">
   <title>English Learning Path · 英语学习路径</title>
-  <link rel="stylesheet" href="styles.css?v=20260910d">
+  <link rel="stylesheet" href="styles.css?v=20261130-original-style">
 </head>
 <body>
   <div class="app-shell">
@@ -279,7 +279,7 @@
         </div>
       </section>
 
-      <section class="page" data-page="settings">
+      <section class="page settings-page" data-page="settings">
         <div class="page-intro panel compact-panel">
           <div><span class="kicker">PRIVATE BY DEFAULT</span><h2>AI 与数据设置</h2><p>基础功能无需 AI。只有完成连接测试后，写作与口语反馈按钮才会启用。</p></div>
         </div>
@@ -294,13 +294,21 @@
             <div class="button-row"><button id="selectDataDirectory" class="button button-primary">绑定或更换数据文件夹</button><button id="openDataDirectory" class="button button-secondary">在资源管理器中打开</button><button id="writeDataNow" class="button button-quiet">立即写入磁盘</button></div>
             <div id="storageResult" class="feedback-box hidden"></div>
           </section>
+          <section class="panel settings-card" aria-labelledby="transcriptionPerformanceTitle">
+            <div class="panel-title"><div><span class="kicker">LOCAL WHISPER</span><h3 id="transcriptionPerformanceTitle">本地转写速度</h3></div></div>
+            <p>提高资源占用，优先完成转写。先用内置公开短音频测试本机，再选择适合这台电脑的档位。录音不上传，识别模型保持不变。</p>
+            <label class="field performance-field"><span>性能档位（低 → 高）</span><input id="transcriptionPerformanceLevel" type="range" min="0" max="0" value="0" disabled><small id="transcriptionPerformanceChoice">完成测速后可调整档位。</small></label>
+            <div class="button-row"><button id="benchmarkTranscription" class="button button-secondary" type="button">本机测速并优化</button><button id="cancelTranscriptionBenchmark" class="button button-quiet hidden" type="button">取消测速</button><button id="resetTranscriptionPerformance" class="button button-quiet" type="button" disabled>恢复兼容默认值</button></div>
+            <p id="transcriptionPerformanceResult" class="privacy-hint" role="status" aria-live="polite"></p>
+            <details class="transcription-details"><summary>测速结果与说明</summary><p id="transcriptionPerformanceInfo" class="privacy-hint" role="status">正在读取本机性能设置……</p><p>测速可能需要数分钟，可随时取消，不读取你的练习录音。每个有效配置测试两次，只保留平均耗时至少改善 3% 的更高档位；完成后启用最快档。实际速度还受供电、温度与其他程序影响，更换设备或语音组件后请重新测速。设置保存在此安装目录，不进入学习数据备份。</p></details>
+          </section>
           <form id="aiSettings" class="panel settings-card">
             <div class="panel-title"><div><span class="kicker">OPENAI-COMPATIBLE</span><h3>AI 接口</h3></div><span id="settingsAiBadge" class="status-badge status-off">未连接</span></div>
             <label class="field"><span>服务商预设</span><select id="aiProvider"><option value="deepseek" selected>DeepSeek</option><option value="openai">OpenAI</option><option value="ollama">本地模型（Ollama 兼容）</option><option value="custom">其他 OpenAI 兼容服务</option></select><small>选择后会自动填写接口地址和建议模型；仍可手动修改。</small></label>
             <label class="field"><span>接口地址</span><input id="aiBaseUrl" type="url" value="https://api.deepseek.com" placeholder="https://api.deepseek.com" autocomplete="off"><small id="aiProviderHelp">DeepSeek 官方 OpenAI 兼容地址。程序会自动请求 /chat/completions。</small></label>
             <label class="field"><span>API Key</span><input id="aiApiKey" type="password" placeholder="填写后在本机加密保存" autocomplete="off"><small>使用 Windows 当前账户加密，保存在程序旁的 runtime-data 中；不进入学习备份、浏览器缓存或发布包。更换电脑或账户需重新输入。DeepSeek V4 批改默认使用非思考模式。</small></label>
             <label class="field"><span>模型名称</span><input id="aiModel" type="text" value="deepseek-v4-flash" placeholder="例如：deepseek-v4-flash" autocomplete="off"></label>
-            <div class="notice"><strong>DeepSeek 怎么填？</strong><p>只有 DeepSeek API Key 时，选择上面的 DeepSeek 预设即可：普通文字反馈使用 <code>deepseek-v4-flash</code>；写作题目带图片时，程序会自动改用官方 <code>deepseek-v4-flash-vision-exp</code> 读取图片，不需要再配置一套 Key。录音仍只由本机 Whisper 转写，不会发送给 DeepSeek。</p></div>
+            <details class="notice"><summary>DeepSeek 怎么填？</summary><p>只有 DeepSeek API Key 时，选择上面的 DeepSeek 预设即可：普通文字反馈使用 <code>deepseek-v4-flash</code>；写作题目带图片时，程序会自动改用官方 <code>deepseek-v4-flash-vision-exp</code> 读取图片，不需要再配置一套 Key。录音仍只由本机 Whisper 转写，不会发送给 DeepSeek。</p></details>
             <div class="button-row"><button type="submit" class="button button-primary">保存并测试连接</button><button id="disconnectAi" type="button" class="button button-quiet">断开并删除已保存配置</button></div>
             <div id="aiTestResult" class="feedback-box hidden"></div>
           </form>
@@ -354,5 +362,6 @@
   <script src="review-annotations.js?v=20260910c"></script>
   <script src="whisper.js"></script>
   <script src="app.js?v=20260910f"></script>
+  <script src="transcription-settings.js?v=20261130-original-style" defer></script>
 </body>
 </html>

@@ -2133,7 +2133,7 @@
       const text = await window.localWhisper.transcribe(blob,controller.signal);
       if (session !== recordingSession) return;
       $("#speakingTranscript").value = text;
-      $("#recordHint").textContent = "本地转写完成并自动保存。请回听核对；手动修改也会继续自动保存。";
+      $("#recordHint").textContent = `本地转写完成并自动保存。${window.localWhisper.lastRun?.retried ? "本次高档运行失败，已自动降低线程重试成功。" : ""}${window.localWhisper.lastRun?.threads ? `实际使用 ${window.localWhisper.lastRun.threads} 线程。` : ""}请回听核对；手动修改也会继续自动保存。`;
     } catch (error) {
       if (session === recordingSession) $("#recordHint").textContent = error.name === "AbortError" ? "已取消转写，录音和已有文字会自动保留，也可重新转写。" : `本地转写失败：${error.message}。录音会自动保留，可重新转写。`;
     } finally {

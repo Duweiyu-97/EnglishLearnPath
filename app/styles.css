@@ -742,3 +742,12 @@ body.practice-focus .writing-editor > .ai-output { display: none !important; }
   .timer-block { flex: 1 1 120px; }
   .manual-targets { grid-template-columns: 1fr; }
 }
+
+/* Layout only: retain the shared panel, title, field and button styles. */
+.settings-page .settings-grid { grid-template-columns: minmax(0, 1fr); }
+.settings-page .settings-card { min-width: 0; }
+.settings-page .performance-field { max-width: 520px; }
+#transcriptionPerformanceLevel { accent-color: var(--green); min-width: 0; max-width: 100%; height: 32px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.transcription-details { margin-top: 18px; }
+.transcription-details summary, #aiSettings details summary { cursor: pointer; }
+#transcriptionPerformanceResult:empty { display: none; }
